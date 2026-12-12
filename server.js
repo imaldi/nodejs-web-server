@@ -4,9 +4,31 @@ console.log('Halo, kita akan belajar membuat server');
 
 const requestListener = (request, response) => {
     response.setHeader('Content-Type', 'text/html');
-
     response.statusCode = 200;
-    response.end('<h1>Halo HTTP Server!</h1>');
+
+    const { method } = request;
+    
+    if(method === 'GET') {
+        // response ketika GET
+        response.end('<h1>Hello!</h1>');
+    }
+
+    if(method === 'POST') {
+        // response ketika POST
+        response.end('<h1>Hai!</h1>');
+    }
+
+
+    if(method === 'PUT') {
+        response.end('<h1>Bonjour!</h1>');
+    }
+
+    if(method === 'DELETE') {
+        response.end('<h1>Salam!</h1>');
+    }
+
+
+    // response.end('<h1>Halo HTTP Server!</h1>');
 };
 
 const server = http.createServer(requestListener);
