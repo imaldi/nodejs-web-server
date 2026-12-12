@@ -1,41 +1,39 @@
-import http from 'http';
+import http from "http";
 
-console.log('Halo, kita akan belajar membuat server');
+console.log("Halo, kita akan belajar membuat server");
 
 const requestListener = (request, response) => {
-    response.setHeader('Content-Type', 'text/html');
-    response.statusCode = 200;
+  response.setHeader("Content-Type", "text/html");
+  response.statusCode = 200;
 
-    const { method } = request;
-    
-    if(method === 'GET') {
-        // response ketika GET
-        response.end('<h1>Hello!</h1>');
-    }
+  const { method } = request;
 
-    if(method === 'POST') {
-        // response ketika POST
-        response.end('<h1>Hai!</h1>');
-    }
+  if (method === "GET") {
+    // response ketika GET
+    response.end("<h1>Hello!</h1>");
+  }
 
+  if (method === "POST") {
+    let body = [];
 
-    if(method === 'PUT') {
-        response.end('<h1>Bonjour!</h1>');
-    }
+    request.on("data", (chunk) => {
+      body.push(chunk);
+    });
 
-    if(method === 'DELETE') {
-        response.end('<h1>Salam!</h1>');
-    }
+    request.on("end", () => {
+      body = Buffer.concat(body).toString();
 
-
-    // response.end('<h1>Halo HTTP Server!</h1>');
+      const { name } = JSON.parse(body);
+      response.end(`<h1>Hai, ${name}!</h1>`);
+    });
+  }
 };
 
 const server = http.createServer(requestListener);
 
 const port = 5000;
-const host = 'localhost';
+const host = "localhost";
 
 server.listen(port, host, () => {
-    console.log(`Server berjalan pada http://${host}:${port}`);
+  console.log(`Server berjalan pada http://${host}:${port}`);
 });
