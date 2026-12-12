@@ -3,7 +3,8 @@ import http from "http";
 console.log("Halo, kita akan belajar membuat server");
 
 const requestListener = (request, response) => {
-  response.setHeader("Content-Type", "text/html");
+  response.setHeader("Content-Type", "application/json");
+  response.setHeader("Powered-By", "Node.js");
   //   response.statusCode = 200;
 
   const { method, url } = request;
